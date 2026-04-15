@@ -1,0 +1,116 @@
+### =========================================
+### 🌐 BASE URL
+### =========================================
+@baseUrl = http://127.0.0.1:8000
+
+### =========================================
+### 🔐 JWT AUTHENTICATION
+### =========================================
+
+### 🔹 Get Access + Refresh Token (LOGIN)
+POST {{baseUrl}}/api/token/
+Content-Type: application/json
+
+{
+  "username": "hp",
+  "password": "sanya123"
+}
+
+### 🔹 Refresh Access Token
+POST {{baseUrl}}/api/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NjMzNTI4MiwiaWF0IjoxNzc2MjQ4ODgyLCJqdGkiOiJiODFkZmI1NTljMGI0YjM4YTc2NjkzZmQ0MzE0ZTY1NiIsInVzZXJfaWQiOiIxIn0.9XVpZCDvlq4q-6Cd58KuST6ROx0_um_2r3Vb4w3d2q4"
+}
+
+### =========================================
+### 📚 BOOK APIs (Protected)
+### =========================================
+
+### 🔹 Get all books
+GET {{baseUrl}}/api/books/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Get single book
+GET {{baseUrl}}/api/books/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Create book
+POST {{baseUrl}}/api/books/
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "title": "Atomic Habits",
+  "author": "James Clear",
+  "isbn": "1111111111"
+}
+
+### 🔹 Update book
+PUT {{baseUrl}}/api/books/1/
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "title": "Updated Book",
+  "author": "Updated Author",
+  "isbn": "999999"
+}
+
+### 🔹 Delete book
+DELETE {{baseUrl}}/api/books/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+
+### =========================================
+### 📖 BORROW APIs (Protected)
+### =========================================
+
+### 🔹 Get all borrow records
+GET {{baseUrl}}/api/borrow/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Borrow a book
+POST {{baseUrl}}/api/borrow/
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "book": 1,
+  "borrower": "Sanya"
+}
+
+### 🔹 Get single borrow record
+GET {{baseUrl}}/api/borrow/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Delete borrow record
+DELETE {{baseUrl}}/api/borrow/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+
+### =========================================
+### 🔁 RETURN APIs (Protected)
+### =========================================
+
+### 🔹 Get all return records
+GET {{baseUrl}}/api/return/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Return a book
+POST {{baseUrl}}/api/return/
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+{
+  "borrow": 1
+}
+
+### 🔹 Get single return record
+GET {{baseUrl}}/api/return/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### 🔹 Delete return record
+DELETE {{baseUrl}}/api/return/1/
+Authorization: Bearer YOUR_ACCESS_TOKEN
